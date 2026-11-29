@@ -1289,5 +1289,17 @@
     "summary": "남호주 지방정부 협의회 데이터를 바탕으로 구축된 우수(빗물) 배수관 네트워크 공간 정보",
     "link": "https://data.sa.gov.au/data/dataset/stormwater-drains",
     "title": "Stormwater Drains"
+  },
+  {
+    "id": 109,
+    "name": "Reserves for Hire",
+    "category": "관광/여가",
+    "startDate": "2019-09-02",
+    "endDate": "상시",
+    "location": "Port Adelaide Enfield Council",
+    "target": "피크닉, 결혼식, 행사 등 공원 대여를 희망하는 시민 및 단체",
+    "summary": "피크닉, 바비큐, 특별 행사 및 결혼식 장소로 대여 가능한 포트애들레이드엔필드 시 관내 공원 및 보호구역 정보를 제공합니다.",
+    "link": "https://gisdata-portenf.opendata.arcgis.com/datasets/reserves-for-hire",
+    "title": "Reserves for Hire"
   }
 ]
