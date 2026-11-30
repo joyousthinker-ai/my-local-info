@@ -1301,5 +1301,17 @@
     "summary": "피크닉, 바비큐, 특별 행사 및 결혼식 장소로 대여 가능한 포트애들레이드엔필드 시 관내 공원 및 보호구역 정보를 제공합니다.",
     "link": "https://gisdata-portenf.opendata.arcgis.com/datasets/reserves-for-hire",
     "title": "Reserves for Hire"
+  },
+  {
+    "id": 110,
+    "name": "South Australian Government School Enrolments by Site and Age Grouping Term 3 2017",
+    "title": "South Australian Government School Enrolments by Site and Age Grouping Term 3 2017",
+    "category": "교육",
+    "startDate": "2026-11-30",
+    "endDate": "상시",
+    "location": "Department for Education",
+    "target": "남호주 거주민 및 방문자",
+    "summary": "List of South Australian Government Schools with the number of students (Persons and FTE) enrolled a",
+    "link": "https://data.sa.gov.au/"
   }
 ]
