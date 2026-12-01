@@ -1313,5 +1313,17 @@
     "target": "남호주 거주민 및 방문자",
     "summary": "List of South Australian Government Schools with the number of students (Persons and FTE) enrolled a",
     "link": "https://data.sa.gov.au/"
+  },
+  {
+    "id": 111,
+    "name": "Adelaide Metro Enquiries Response Performance",
+    "title": "Adelaide Metro Enquiries Response Performance",
+    "category": "교통",
+    "startDate": "2026-12-01",
+    "endDate": "상시",
+    "location": "Department for Infrastructure and Transport",
+    "target": "남호주 거주민 및 방문자",
+    "summary": "The number of enquiries received per quarter from January 2016 and the percentage answered within tw",
+    "link": "https://data.sa.gov.au/"
   }
 ]
