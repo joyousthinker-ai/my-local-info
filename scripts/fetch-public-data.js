@@ -110,25 +110,32 @@ async function main() {
 반드시 위 순수 JSON 객체만 출력해 (마크다운 백틱 없이).
 데이터: ${JSON.stringify(selectedItem)}`;
 
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${GEMINI_API_KEY}`;
+      const geminiModels = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash'];
 
-      try {
-        const geminiRes = await fetch(geminiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: promptText }] }]
-          })
-        });
+      for (const model of geminiModels) {
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+        try {
+          const geminiRes = await fetch(geminiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }]
+            })
+          });
 
-        if (geminiRes.ok) {
-          const geminiData = await geminiRes.json();
-          let textStr = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          textStr = textStr.replace(/^```json/im, '').replace(/^```/im, '').replace(/```$/im, '').trim();
-          parsedNewItem = JSON.parse(textStr);
+          if (geminiRes.ok) {
+            const geminiData = await geminiRes.json();
+            let textStr = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            textStr = textStr.replace(/^```json/im, '').replace(/^```/im, '').replace(/```$/im, '').trim();
+            parsedNewItem = JSON.parse(textStr);
+            break;
+          }
+        } catch (e) {
+          console.warn(`Gemini (${model}) 변환 실패:`, e.message);
         }
-      } catch (e) {
-        console.warn('Gemini 변환 실패, 기본 포맷 사용:', e.message);
+      }
+      if (!parsedNewItem) {
+        console.warn('Gemini 변환 실패, 기본 포맷 사용');
       }
     }
 

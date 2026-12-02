@@ -72,16 +72,52 @@ export default function EnglishCoachPage() {
     return () => window.removeEventListener('paste', handlePaste);
   }, []);
 
+  // 고화질 사진(모바일 카메라 등)을 1280px 이하 JPEG로 압축해 API 전송 속도/성공률 최적화
+  const compressImage = (dataUrl: string, fallbackType: string): Promise<{ dataUrl: string; mimeType: string }> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_SIZE = 1280;
+        let { width, height } = img;
+        if (width > MAX_SIZE || height > MAX_SIZE) {
+          if (width >= height) {
+            height = Math.round((height * MAX_SIZE) / width);
+            width = MAX_SIZE;
+          } else {
+            width = Math.round((width * MAX_SIZE) / height);
+            height = MAX_SIZE;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve({ dataUrl, mimeType: fallbackType });
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve({
+          dataUrl: canvas.toDataURL('image/jpeg', 0.85),
+          mimeType: 'image/jpeg',
+        });
+      };
+      img.onerror = () => resolve({ dataUrl, mimeType: fallbackType });
+      img.src = dataUrl;
+    });
+  };
+
   // 이미지 파일 처리 및 자동 분석
   const processImageFile = (file: File) => {
     setError(null);
     const reader = new FileReader();
     reader.onload = async (e) => {
-      const base64 = e.target?.result as string;
-      setSelectedImage(base64);
+      const rawBase64 = e.target?.result as string;
+      const { dataUrl, mimeType } = await compressImage(rawBase64, file.type || 'image/jpeg');
+      setSelectedImage(dataUrl);
       setActiveTab('paste');
       // 자동으로 바로 분석 시작
-      await runAnalysis({ imageBase64: base64, mimeType: file.type || 'image/jpeg' });
+      await runAnalysis({ imageBase64: dataUrl, mimeType });
     };
     reader.readAsDataURL(file);
   };

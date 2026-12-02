@@ -1,13 +1,22 @@
 // Gemini API를 활용한 영어 문법 교정 및 맞춤 피드백 엔진
 //
-// ✅ 작동 확인된 모델 (2026-11 기준):
-//   gemini-2.5-flash  — 빠르고 안정적, 이미지 지원
-//   gemini-3.8-flash  — 최신 (구글 권장)
-//   gemini-3.5-flash  — 추론 기능 포함
-// ❌ 서비스 종료된 모델:
-//   gemini-2.0-flash, gemini-1.5-flash → 404 NOT_FOUND
+// ✅ 2026-12 기준 실측 속도/안정성 최적화 순서:
+//   1. gemini-3.5-flash-lite — ~1.3초 초고속, 안정적, JSON/한국어/이미지 지원
+//   2. gemini-2.5-flash      — thinkingBudget: 0 적용 시 ~1.3초, 고품질 폴백
+//   3. gemini-3.8-flash      — 최신 모델 (비상용 폴백)
 
-const MODELS = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash'];
+interface ModelConfig {
+  name: string;
+  disableThinking?: boolean;
+}
+
+const MODELS: ModelConfig[] = [
+  { name: 'gemini-3.5-flash-lite' },
+  { name: 'gemini-2.5-flash', disableThinking: true },
+  { name: 'gemini-3.8-flash' },
+];
+
+const REQUEST_TIMEOUT_MS = 25000; // 25초 이상 지연 시 다음 모델로 자동 전환
 
 // ── 공통 타입 ───────────────────────────────────────────────
 
@@ -35,7 +44,17 @@ export interface TranslateResult {
   nuanceNote: string;
 }
 
-// ── 공통 헬퍼: Gemini API 호출 ──────────────────────────────
+// ── 공통 헬퍼: 친절한 에러 메시지 변환 ───────────────────────
+
+function formatApiError(status: number, rawMessage: string): string {
+  if (status === 400) return '요청 형식이나 API 키가 올바르지 않습니다. 잠시 후 다시 시도해주세요.';
+  if (status === 401 || status === 403) return 'API 키 권한 문제가 발생했습니다. 관리자에게 API 키 설정을 문의해주세요.';
+  if (status === 429) return '잠시 요청이 너무 많습니다. 10초 뒤 다시 시도해주세요.';
+  if (status >= 500) return '구글 AI 서버가 일시적으로 혼잡합니다. 잠시 후 다시 시도해주세요.';
+  return `AI 연결 오류 (${status}): ${rawMessage.substring(0, 80)}`;
+}
+
+// ── 공통 헬퍼: Gemini API 호출 (타임아웃 + 자동 폴백) ─────────
 
 async function callGemini(
   apiKey: string,
@@ -43,57 +62,87 @@ async function callGemini(
   contents: any[],
   temperature = 0.3
 ): Promise<string> {
-  let lastError: any = null;
+  let lastError: Error | null = null;
 
   for (const model of MODELS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
     try {
+      const generationConfig: Record<string, any> = {
+        responseMimeType: 'application/json',
+        temperature,
+      };
+      // 2.5-flash는 thinkingBudget: 0 설정 시 추론 대기를 생략해 ~1.3초로 빨라짐
+      if (model.disableThinking) {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${model.name}:generateContent?key=${apiKey}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             contents,
             systemInstruction: { parts: [{ text: systemInstruction }] },
-            generationConfig: {
-              responseMimeType: 'application/json',
-              temperature,
-            },
+            generationConfig,
           }),
         }
       );
 
       if (!res.ok) {
         const errBody = await res.text();
-        console.warn(`[Gemini ${model}] HTTP ${res.status}:`, errBody.substring(0, 150));
-        lastError = new Error(`API 오류 (${res.status})`);
+        let errMsg = errBody;
+        try {
+          const parsedErr = JSON.parse(errBody);
+          errMsg = parsedErr?.error?.message || errBody;
+        } catch {
+          // 텍스트 그대로 사용
+        }
+        console.warn(`[Gemini ${model.name}] HTTP ${res.status}:`, errMsg.substring(0, 150));
+        lastError = new Error(formatApiError(res.status, errMsg));
+        // 401/403 API 키 자체 오류면 다른 모델도 동일하게 실패하므로 바로 중단
+        if (res.status === 401 || res.status === 403) {
+          throw lastError;
+        }
         continue;
       }
 
       const data = await res.json();
 
       if (data.error) {
-        console.warn(`[Gemini ${model}] API error:`, data.error.message);
-        lastError = new Error(data.error.message);
+        console.warn(`[Gemini ${model.name}] API error:`, data.error.message);
+        lastError = new Error(formatApiError(data.error.code || 500, data.error.message));
         continue;
       }
 
       const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) {
-        lastError = new Error('AI 응답이 비어있습니다.');
+        lastError = new Error('AI 응답이 비어있습니다. 다시 시도해주세요.');
         continue;
       }
 
-      // 마크다운 코드블록 혹시 있으면 제거
       return rawText
         .replace(/^```json\s*/i, '')
         .replace(/^```\s*/i, '')
         .replace(/\s*```$/i, '')
         .trim();
-
     } catch (err: any) {
-      console.warn(`[Gemini ${model}] 예외:`, err.message);
-      lastError = err;
+      if (err?.name === 'AbortError') {
+        console.warn(`[Gemini ${model.name}] 시간 초과 (${REQUEST_TIMEOUT_MS / 1000}초)`);
+        lastError = new Error('AI 응답 시간이 초과되었습니다. 잠시 후 다시 시도해주세요.');
+      } else {
+        console.warn(`[Gemini ${model.name}] 예외:`, err?.message);
+        lastError = err instanceof Error ? err : new Error('네트워크 오류가 발생했습니다.');
+        // 키 권한 오류는 즉시 전달
+        if (lastError.message.includes('API 키 권한')) {
+          throw lastError;
+        }
+      }
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -103,32 +152,48 @@ async function callGemini(
 // ── 공통 헬퍼: API 키 가져오기 ─────────────────────────────
 
 function getApiKey(customKey?: string): string {
-  const key =
+  const key = (
     customKey ||
     process.env.NEXT_PUBLIC_GEMINI_API_KEY ||
     process.env.GEMINI_API_KEY ||
-    '';
-  if (!key) throw new Error('Gemini API 키가 설정되지 않았습니다.');
+    ''
+  ).trim();
+  if (!key) {
+    throw new Error('Gemini API 키가 설정되지 않았습니다. 환경변수(NEXT_PUBLIC_GEMINI_API_KEY)를 확인해주세요.');
+  }
   return key;
 }
 
+// ── 공통 헬퍼: JSON 안전 파싱 ──────────────────────────────
+
+function parseJsonSafely(rawJson: string, fallbackErrorMessage: string): any {
+  try {
+    return JSON.parse(rawJson);
+  } catch {
+    try {
+      const match = rawJson.match(/\{[\s\S]*\}/);
+      if (match) return JSON.parse(match[0]);
+    } catch {
+      // 무시하고 에러 반환
+    }
+    throw new Error(fallbackErrorMessage);
+  }
+}
+
 // ── 공통 헬퍼: mistakes 필드 정규화 ────────────────────────
-// AI가 필드명을 correction/explanation 등으로 다르게 반환하는 경우 대응
 
 function normalizeMistakes(raw: any[]): MistakeDetail[] {
   if (!Array.isArray(raw)) return [];
-  return raw.map((m: any) => ({
-    // AI가 corrected / correction / fixed / suggestion 중 아무거나 쓸 수 있음
-    original:  m.original  || m.wrong    || m.error   || '',
-    corrected: m.corrected || m.correction || m.fixed  || m.suggestion || '',
-    // AI가 reason / explanation / description 중 아무거나 쓸 수 있음
-    reason:    m.reason    || m.explanation || m.description || m.note || '',
-  })).filter((m) => m.original || m.corrected); // 빈 항목 제거
+  return raw
+    .map((m: any) => ({
+      original: m?.original || m?.wrong || m?.error || '',
+      corrected: m?.corrected || m?.correction || m?.fixed || m?.suggestion || '',
+      reason: m?.reason || m?.explanation || m?.description || m?.note || '',
+    }))
+    .filter((m) => m.original || m.corrected);
 }
 
 // ── 1. 영어 문법 교정 분석 ──────────────────────────────────
-//
-// 프롬프트에 실제 JSON 예시를 넣어서 AI가 필드명을 정확히 따르도록 강제
 
 const COACH_SYSTEM_PROMPT = `
 당신은 한국인 영어 초보자를 위한 수석 영어 코치입니다.
@@ -172,7 +237,7 @@ export async function analyzeEnglish({
     parts.push({
       inline_data: {
         mime_type: mimeType,
-        data: imageBase64.replace(/^data:image\/\w+;base64,/, ''),
+        data: imageBase64.replace(/^data:[^;]+;base64,/, ''),
       },
     });
     parts.push({
@@ -189,34 +254,18 @@ export async function analyzeEnglish({
   }
 
   const rawJson = await callGemini(key, COACH_SYSTEM_PROMPT, [{ parts }]);
+  const parsed = parseJsonSafely(rawJson, 'AI 응답 형식 오류입니다. 다시 시도해주세요.');
 
-  let parsed: any;
-  try {
-    parsed = JSON.parse(rawJson);
-  } catch {
-    // JSON 파싱 실패 시 한 번 더 정리 시도
-    try {
-      const match = rawJson.match(/\{[\s\S]*\}/);
-      parsed = match ? JSON.parse(match[0]) : null;
-    } catch {
-      parsed = null;
-    }
-    if (!parsed) throw new Error('AI 응답 형식 오류입니다. 다시 시도해주세요.');
-  }
-
-  // 필드명 불일치 대응 + 기본값 보완
-  const result: CoachResult = {
-    extractedText:      parsed.extractedText      || text || '',
-    correctedText:      parsed.correctedText      || text || '',
-    summaryFeedback:    parsed.summaryFeedback    || parsed.feedback || '',
-    mistakes:           normalizeMistakes(parsed.mistakes || parsed.errors || []),
-    casualAlternative:  parsed.casualAlternative  || parsed.casual  || parsed.correctedText || '',
-    formalAlternative:  parsed.formalAlternative  || parsed.formal  || parsed.correctedText || '',
-    studyTips:          Array.isArray(parsed.studyTips) ? parsed.studyTips : [],
-    score:              typeof parsed.score === 'number' ? parsed.score : 0,
+  return {
+    extractedText: parsed.extractedText || text || '',
+    correctedText: parsed.correctedText || text || '',
+    summaryFeedback: parsed.summaryFeedback || parsed.feedback || '',
+    mistakes: normalizeMistakes(parsed.mistakes || parsed.errors || []),
+    casualAlternative: parsed.casualAlternative || parsed.casual || parsed.correctedText || '',
+    formalAlternative: parsed.formalAlternative || parsed.formal || parsed.correctedText || '',
+    studyTips: Array.isArray(parsed.studyTips) ? parsed.studyTips : [],
+    score: typeof parsed.score === 'number' ? parsed.score : 0,
   };
-
-  return result;
 }
 
 // ── 2. 한↔영 자동 번역 ────────────────────────────────────
@@ -255,27 +304,14 @@ export async function translateText({
   ];
 
   const rawJson = await callGemini(key, TRANSLATE_SYSTEM_PROMPT, contents, 0.2);
+  const parsed = parseJsonSafely(rawJson, '번역 응답 형식 오류입니다. 다시 시도해주세요.');
 
-  let parsed: any;
-  try {
-    parsed = JSON.parse(rawJson);
-  } catch {
-    try {
-      const match = rawJson.match(/\{[\s\S]*\}/);
-      parsed = match ? JSON.parse(match[0]) : null;
-    } catch {
-      parsed = null;
-    }
-    if (!parsed) throw new Error('번역 응답 형식 오류입니다. 다시 시도해주세요.');
-  }
-
-  const result: TranslateResult = {
-    detectedLanguage:         parsed.detectedLanguage || 'other',
-    translatedText:           parsed.translatedText   || '',
-    alternativeTranslations:  Array.isArray(parsed.alternativeTranslations)
-                                ? parsed.alternativeTranslations : [],
-    nuanceNote:               parsed.nuanceNote || '',
+  return {
+    detectedLanguage: parsed.detectedLanguage || 'other',
+    translatedText: parsed.translatedText || '',
+    alternativeTranslations: Array.isArray(parsed.alternativeTranslations)
+      ? parsed.alternativeTranslations
+      : [],
+    nuanceNote: parsed.nuanceNote || '',
   };
-
-  return result;
 }

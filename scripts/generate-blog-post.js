@@ -103,7 +103,7 @@ const DEFAULT_PROMPT = `
 - 요약 정리 표`;
 
 async function callGemini(promptText, apiKey) {
-  const models = ['gemini-flash-latest', 'gemini-2.5-flash'];
+  const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash'];
 
   for (const model of models) {
     const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
