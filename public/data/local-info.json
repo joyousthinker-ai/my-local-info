@@ -1325,5 +1325,17 @@
     "target": "남호주 거주민 및 방문자",
     "summary": "The number of enquiries received per quarter from January 2016 and the percentage answered within tw",
     "link": "https://data.sa.gov.au/"
+  },
+  {
+    "id": 112,
+    "name": "Veterans' Health Advisory Council",
+    "category": "건강/의료",
+    "startDate": "2019-07-01",
+    "endDate": "2020-06-30",
+    "location": "South Australia",
+    "target": "참전용사 및 관련 기관",
+    "summary": "남호주 참전용사 건강자문위원회 연례 보고서 및 관련 데이터 제공",
+    "link": "https://data.sa.gov.au/data/dataset/08a86488-85c9-4cce-a982-1bfd34c45bc3",
+    "title": "Veterans' Health Advisory Council"
   }
 ]
