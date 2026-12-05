@@ -1349,5 +1349,17 @@
     "summary": "토지의 개발, 관리, 보존과 관련된 토지 관리 협약(LMA)의 공간 위치 및 상세 정보를 제공합니다.",
     "link": "https://sappa.plan.sa.gov.au/",
     "title": "Land Management Agreements"
+  },
+  {
+    "id": 114,
+    "name": "sasp-target-60-energy-efficiency-dwellings",
+    "category": "생활/환경",
+    "startDate": "2003-01-01",
+    "endDate": "2020-12-31",
+    "location": "South Australia",
+    "target": "남호주 주거지(Dwellings)",
+    "summary": "2020년까지 주거지의 에너지 효율을 15% 향상시키기 위한 데이터",
+    "link": "https://data.sa.gov.au/data/dataset/39eeb256-c5d6-4e35-9920-c586b9174aef/resource/bc654eae-be4f-4674-90f8-0827003c4af4/download/60energyefficiencydwellings2012pr.xlsx",
+    "title": "sasp-target-60-energy-efficiency-dwellings"
   }
 ]
