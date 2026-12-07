@@ -1373,5 +1373,17 @@
     "summary": "남호주 관광청(SATC)에 접수된 연간 대중 민원 신고 데이터",
     "link": "https://data.sa.gov.au/data/dataset/67e9a027-5a45-45f6-b8e8-0702afc975bb",
     "title": "Public Complaints Reporting South Australian Tourism Commission"
+  },
+  {
+    "id": 116,
+    "name": "childhood-education-and-care",
+    "category": "교육",
+    "startDate": "2013-05-09",
+    "endDate": "상시",
+    "location": "South Australia",
+    "target": "0-12세 아동 및 가족",
+    "summary": "남호주 0-12세 아동의 보육 이용 형태, 비용, 취학 전 프로그램 참석 등에 관한 통계 정보",
+    "link": "https://www.abs.gov.au/AUSSTATS/abs@.nsf/mf/4402.0.55.003",
+    "title": "childhood-education-and-care"
   }
 ]
