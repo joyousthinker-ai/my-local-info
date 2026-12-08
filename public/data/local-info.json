@@ -1385,5 +1385,17 @@
     "summary": "남호주 0-12세 아동의 보육 이용 형태, 비용, 취학 전 프로그램 참석 등에 관한 통계 정보",
     "link": "https://www.abs.gov.au/AUSSTATS/abs@.nsf/mf/4402.0.55.003",
     "title": "childhood-education-and-care"
+  },
+  {
+    "id": 117,
+    "name": "traffic-volumes-on-top-40-intersections-in-sa",
+    "category": "교통",
+    "startDate": "2017-01-01",
+    "endDate": "상시",
+    "location": "South Australia",
+    "target": "일반 시민 및 교통 분석가",
+    "summary": "남호주 주요 교차로 40곳의 차량 통행량 순위 및 교통량 데이터를 제공합니다.",
+    "link": "https://data.sa.gov.au/data/dataset/traffic-volumes-on-top-40-intersections-in-sa",
+    "title": "traffic-volumes-on-top-40-intersections-in-sa"
   }
 ]
