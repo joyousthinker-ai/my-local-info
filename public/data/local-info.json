@@ -1397,5 +1397,17 @@
     "summary": "남호주 주요 교차로 40곳의 차량 통행량 순위 및 교통량 데이터를 제공합니다.",
     "link": "https://data.sa.gov.au/data/dataset/traffic-volumes-on-top-40-intersections-in-sa",
     "title": "traffic-volumes-on-top-40-intersections-in-sa"
+  },
+  {
+    "id": 118,
+    "name": "department-for-health-and-wellbeing",
+    "category": "건강/의료",
+    "startDate": "2021-07-01",
+    "endDate": "2022-06-30",
+    "location": "South Australia",
+    "target": "남호주 주민 및 식품 서비스 부문",
+    "summary": "남호주 보건복지부(SA Health)의 식품 안전, 규제 집행 및 보건 보호 관련 연간 통계 및 보고 데이터",
+    "link": "https://data.sa.gov.au/data/dataset/f09c9080-109a-4d17-8f1f-b091cd103712",
+    "title": "department-for-health-and-wellbeing"
   }
 ]
