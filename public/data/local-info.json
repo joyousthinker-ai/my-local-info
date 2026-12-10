@@ -1409,5 +1409,17 @@
     "summary": "남호주 보건복지부(SA Health)의 식품 안전, 규제 집행 및 보건 보호 관련 연간 통계 및 보고 데이터",
     "link": "https://data.sa.gov.au/data/dataset/f09c9080-109a-4d17-8f1f-b091cd103712",
     "title": "department-for-health-and-wellbeing"
+  },
+  {
+    "id": 119,
+    "name": "Corrosion Environment Areas",
+    "category": "주거/부동산",
+    "startDate": "2009-07-14",
+    "endDate": "상시",
+    "location": "South Australia",
+    "target": "건축업자 및 건물 소유주 (Class 1a, 10a 건물)",
+    "summary": "호주 건축 규정에 따른 특별 부식 방지 요건이 적용되는 해안가 인근 부식 환경 구역 정보 제공",
+    "link": "https://www.location.sa.gov.au/viewer/?map=hybrid&x=134.98385&y=-34.78534&z=7&uids=211&pinx=&piny=&pinTitle=&pinText=",
+    "title": "Corrosion Environment Areas"
   }
 ]
