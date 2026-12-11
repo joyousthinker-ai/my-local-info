@@ -1421,5 +1421,17 @@
     "summary": "호주 건축 규정에 따른 특별 부식 방지 요건이 적용되는 해안가 인근 부식 환경 구역 정보 제공",
     "link": "https://www.location.sa.gov.au/viewer/?map=hybrid&x=134.98385&y=-34.78534&z=7&uids=211&pinx=&piny=&pinTitle=&pinText=",
     "title": "Corrosion Environment Areas"
+  },
+  {
+    "id": 120,
+    "name": "sasp-target-38-business-investment",
+    "category": "경제/취업",
+    "startDate": "2000-01-01",
+    "endDate": "2013-12-31",
+    "location": "Department of the Premier and Cabinet",
+    "target": "남호주 기업 및 투자자",
+    "summary": "남호주의 경제 대비 기업 투자 비율을 호주 평균 이상으로 초과 달성하고 유지하기 위한 전략 계획 데이터",
+    "link": "https://data.sa.gov.au/data/dataset/f0cc3f0d-fdb3-45c0-9e38-e47aa662b4b8/resource/c7e5b51c-5e8f-4b23-86de-9d49208e5e65/download/38businessinvestment2012prsupplementary.xlsx",
+    "title": "sasp-target-38-business-investment"
   }
 ]
