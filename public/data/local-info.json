@@ -1433,5 +1433,17 @@
     "summary": "남호주의 경제 대비 기업 투자 비율을 호주 평균 이상으로 초과 달성하고 유지하기 위한 전략 계획 데이터",
     "link": "https://data.sa.gov.au/data/dataset/f0cc3f0d-fdb3-45c0-9e38-e47aa662b4b8/resource/c7e5b51c-5e8f-4b23-86de-9d49208e5e65/download/38businessinvestment2012prsupplementary.xlsx",
     "title": "sasp-target-38-business-investment"
+  },
+  {
+    "id": 121,
+    "name": "Waste Collection Areas",
+    "category": "생활/환경",
+    "startDate": "2018-04-06",
+    "endDate": "상시",
+    "location": "City of Port Adelaide Enfield",
+    "target": "Port Adelaide Enfield 지역 주민",
+    "summary": "포트 애들레이드 엔필드 시의 요일별 일반 쓰레기 수거 구역 및 일정 데이터",
+    "link": "https://gisdata-portenf.opendata.arcgis.com/datasets/waste-collection-areas",
+    "title": "Waste Collection Areas"
   }
 ]
