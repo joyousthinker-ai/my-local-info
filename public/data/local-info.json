@@ -1445,5 +1445,17 @@
     "summary": "포트 애들레이드 엔필드 시의 요일별 일반 쓰레기 수거 구역 및 일정 데이터",
     "link": "https://gisdata-portenf.opendata.arcgis.com/datasets/waste-collection-areas",
     "title": "Waste Collection Areas"
+  },
+  {
+    "id": 122,
+    "name": "Adelaide Key Historical Events, 1836-2005",
+    "category": "관광/여가",
+    "startDate": "1836-01-01",
+    "endDate": "2005-12-31",
+    "location": "Adelaide & North Adelaide",
+    "target": "일반 대중 및 연구자",
+    "summary": "애들레이드의 역사 속 주요 날짜와 사건들에 대한 데이터를 제공합니다.",
+    "link": "https://data.sa.gov.au/data/dataset/adelaide-city-council-key-historical-dates",
+    "title": "Adelaide Key Historical Events, 1836-2005"
   }
 ]
