@@ -1457,5 +1457,17 @@
     "summary": "애들레이드의 역사 속 주요 날짜와 사건들에 대한 데이터를 제공합니다.",
     "link": "https://data.sa.gov.au/data/dataset/adelaide-city-council-key-historical-dates",
     "title": "Adelaide Key Historical Events, 1836-2005"
+  },
+  {
+    "id": 123,
+    "name": "Schools",
+    "category": "교육",
+    "startDate": "2013-05-09",
+    "endDate": "상시",
+    "location": "Australian Bureau of Statistics (ABS)",
+    "target": "교육 관계자, 연구자 및 일반 시민",
+    "summary": "호주 전역의 공립 및 사립 학교 수, 학생 및 교직원 통계, 학생 유지율 등의 교육 관련 연례 통계 데이터",
+    "link": "https://www.abs.gov.au/ausstats/abs@.nsf/mf/4221.0",
+    "title": "Schools"
   }
 ]
