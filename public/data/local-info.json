@@ -1469,5 +1469,17 @@
     "summary": "호주 전역의 공립 및 사립 학교 수, 학생 및 교직원 통계, 학생 유지율 등의 교육 관련 연례 통계 데이터",
     "link": "https://www.abs.gov.au/ausstats/abs@.nsf/mf/4221.0",
     "title": "Schools"
+  },
+  {
+    "id": 124,
+    "name": "Burnside Bike Racks",
+    "title": "Burnside Bike Racks",
+    "category": "교통",
+    "startDate": "2026-12-15",
+    "endDate": "상시",
+    "location": "City of Burnside (Local Council)",
+    "target": "남호주 거주민 및 방문자",
+    "summary": "The locations of bike racks that exist within the City of Burnside council.",
+    "link": "https://data.sa.gov.au/"
   }
 ]
