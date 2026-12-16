@@ -1481,5 +1481,17 @@
     "target": "남호주 거주민 및 방문자",
     "summary": "The locations of bike racks that exist within the City of Burnside council.",
     "link": "https://data.sa.gov.au/"
+  },
+  {
+    "id": 125,
+    "name": "mental-health-data",
+    "category": "건강/의료",
+    "startDate": "2013-07-01",
+    "endDate": "2018-05-31",
+    "location": "South Australia",
+    "target": "정신 건강 서비스 이용자 및 연구자",
+    "summary": "남호주(South Australia)의 28일 이내 정신 건강 재입원율, 퇴원 후 7일 이내 지역사회 케어 비율, 평균 재원 일수 등의 정신 건강 지표 데이터 제공",
+    "link": "https://data.sa.gov.au/data/dataset/mental-health-data",
+    "title": "mental-health-data"
   }
 ]
