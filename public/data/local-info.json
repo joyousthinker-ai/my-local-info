@@ -1493,5 +1493,17 @@
     "summary": "남호주(South Australia)의 28일 이내 정신 건강 재입원율, 퇴원 후 7일 이내 지역사회 케어 비율, 평균 재원 일수 등의 정신 건강 지표 데이터 제공",
     "link": "https://data.sa.gov.au/data/dataset/mental-health-data",
     "title": "mental-health-data"
+  },
+  {
+    "id": 126,
+    "name": "No of Properties by Suburb and Land Use Code",
+    "category": "주거/부동산",
+    "startDate": "2015-06-15",
+    "endDate": "상시",
+    "location": "City of Onkaparinga",
+    "target": "일반 대중",
+    "summary": "온카파링가(Onkaparinga) 시의 교외 지역(Suburb) 및 토지 이용 코드별 부동산 수를 집계하여 제공하는 데이터",
+    "link": "https://data.sa.gov.au/data/dataset/60272c10-7875-4669-95a7-988e69454714",
+    "title": "No of Properties by Suburb and Land Use Code"
   }
 ]
