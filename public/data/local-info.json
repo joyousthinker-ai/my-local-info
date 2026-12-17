@@ -1505,5 +1505,17 @@
     "summary": "온카파링가(Onkaparinga) 시의 교외 지역(Suburb) 및 토지 이용 코드별 부동산 수를 집계하여 제공하는 데이터",
     "link": "https://data.sa.gov.au/data/dataset/60272c10-7875-4669-95a7-988e69454714",
     "title": "No of Properties by Suburb and Land Use Code"
+  },
+  {
+    "id": 127,
+    "name": "State Heritage Places Images",
+    "category": "주거/부동산",
+    "startDate": "2016-07-04",
+    "endDate": "상시",
+    "location": "South Australia",
+    "target": "일반 공중, 연구자, 역사 애호가",
+    "summary": "사우스오스트레일리아 주의 문화유산 장소와 관련된 7,000장 이상의 역사적 사진 데이터를 제공합니다.",
+    "link": "http://maps.sa.gov.au/heritagesearch/HeritageSearchByID.aspx",
+    "title": "State Heritage Places Images"
   }
 ]
