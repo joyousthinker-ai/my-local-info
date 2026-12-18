@@ -1517,5 +1517,17 @@
     "summary": "사우스오스트레일리아 주의 문화유산 장소와 관련된 7,000장 이상의 역사적 사진 데이터를 제공합니다.",
     "link": "http://maps.sa.gov.au/heritagesearch/HeritageSearchByID.aspx",
     "title": "State Heritage Places Images"
+  },
+  {
+    "id": 128,
+    "name": "Health Services Charitable Gifts Board (HSCGB)",
+    "category": "경제/취업",
+    "startDate": "2012-07-01",
+    "endDate": "2026-06-30",
+    "location": "Government of South Australia",
+    "target": "남호주 공공 보건 기관(PHE)",
+    "summary": "남호주 보건 서비스 자선 기부 위원회(HSCGB)의 연례 보고서 및 관련 성과 데이터 제공",
+    "link": "https://data.sa.gov.au/data/dataset/health-services-charitable-gifts-board-hscgb",
+    "title": "Health Services Charitable Gifts Board (HSCGB)"
   }
 ]
