@@ -1541,5 +1541,17 @@
     "summary": "남호주는 2025년까지 연간 최대 50 GL의 폐수를 재활용할 수 있는 시스템 역량을 갖추고 있습니다.",
     "link": "https://data.sa.gov.au/data/dataset/705d6392-1f6b-417c-adb6-e3eea5d6f6f4",
     "title": "SASP Target 74 - Recycled Wastewater"
+  },
+  {
+    "id": 130,
+    "name": "water-erosion-grid",
+    "category": "환경/과학",
+    "startDate": "2017-04-05",
+    "endDate": "상시",
+    "location": "South Australia",
+    "target": "연구원, GIS 사용자, 농업인, 일반 대중",
+    "summary": "식생이 제거된 경우를 가정하여 사면 및 토양 침식 특성을 기반으로 수성 침식 가능성을 격자 단위로 평가한 데이터셋",
+    "link": "https://www.waterconnect.sa.gov.au/Content/Downloads/DEWNR/LANDSCAPE_SoilGrid_Erosion_Water.zip",
+    "title": "water-erosion-grid"
   }
 ]
