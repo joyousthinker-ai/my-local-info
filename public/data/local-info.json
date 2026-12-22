@@ -1553,5 +1553,17 @@
     "summary": "식생이 제거된 경우를 가정하여 사면 및 토양 침식 특성을 기반으로 수성 침식 가능성을 격자 단위로 평가한 데이터셋",
     "link": "https://www.waterconnect.sa.gov.au/Content/Downloads/DEWNR/LANDSCAPE_SoilGrid_Erosion_Water.zip",
     "title": "water-erosion-grid"
+  },
+  {
+    "id": 131,
+    "name": "mount-barker-district-council-roads",
+    "category": "교통",
+    "startDate": "2009-03-01",
+    "endDate": "상시",
+    "location": "Mount Barker District Council",
+    "target": "일반 대중 및 도로 이용자",
+    "summary": "마운트 바커 지역의 주 및 지방 정부 도로 중심선 위치 정보 데이터셋",
+    "link": "https://data.sa.gov.au/data/dataset/6ac47902-380f-492c-aa68-d8af86f42134/resource/83c80b3b-4733-4166-8898-8f63107df7df/download/mdroads.zip",
+    "title": "mount-barker-district-council-roads"
   }
 ]
