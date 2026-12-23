@@ -1565,5 +1565,17 @@
     "summary": "마운트 바커 지역의 주 및 지방 정부 도로 중심선 위치 정보 데이터셋",
     "link": "https://data.sa.gov.au/data/dataset/6ac47902-380f-492c-aa68-d8af86f42134/resource/83c80b3b-4733-4166-8898-8f63107df7df/download/mdroads.zip",
     "title": "mount-barker-district-council-roads"
+  },
+  {
+    "id": 132,
+    "name": "Central Adelaide Local Health Network (CALHN)",
+    "category": "건강/의료",
+    "startDate": "2017-09-01",
+    "endDate": "상시",
+    "location": "Royal Adelaide Hospital, The Queen Elizabeth Hospital, Hampstead Rehabilitation Centre, Repat Health Precinct",
+    "target": "중앙 애들레이드 및 광역 지역 주민",
+    "summary": "중앙 애들레이드 지역의 통합 의료 서비스 및 병원 운영 데이터를 제공하는 보건 네트워크 서비스입니다.",
+    "link": "https://data.sa.gov.au/data/dataset/fa2f7f01-7a69-473c-8b64-388a822670c5",
+    "title": "Central Adelaide Local Health Network (CALHN)"
   }
 ]
