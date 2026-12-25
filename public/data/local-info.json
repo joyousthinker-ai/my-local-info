@@ -1589,5 +1589,17 @@
     "summary": "사우스오스트레일리아주의 해양 역사와 난파선, 유물에 대한 2000장 이상의 이미지 및 등록 데이터 제공",
     "link": "https://data.sa.gov.au/data/dataset/shipwrecks",
     "title": "maritime-register-relic-images"
+  },
+  {
+    "id": 134,
+    "name": "executive-employment-riverbank",
+    "category": "경제/취업",
+    "startDate": "2012-07-01",
+    "endDate": "2018-06-30",
+    "location": "Riverbank Authority",
+    "target": "일반 대중 및 관련 연구자",
+    "summary": "리버뱅크 청의 2012-13년부터 2017-18년까지의 임원 고용 현황 데이터 제공",
+    "link": "https://data.sa.gov.au/data/dataset/1ff99eaf-e7bc-4c62-9196-8553d37fca1a",
+    "title": "executive-employment-riverbank"
   }
 ]
