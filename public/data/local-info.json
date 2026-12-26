@@ -1601,5 +1601,17 @@
     "summary": "리버뱅크 청의 2012-13년부터 2017-18년까지의 임원 고용 현황 데이터 제공",
     "link": "https://data.sa.gov.au/data/dataset/1ff99eaf-e7bc-4c62-9196-8553d37fca1a",
     "title": "executive-employment-riverbank"
+  },
+  {
+    "id": 135,
+    "name": "Waste Management Bin Inspection Education Program",
+    "category": "생활/환경",
+    "startDate": "2015-01-01",
+    "endDate": "2017-01-01",
+    "location": "City of Onkaparinga",
+    "target": "온카파링가 지역 주민",
+    "summary": "쓰레기통 검사를 통해 수집된 폐기물 관리 및 재활용 교육 프로그램 데이터",
+    "link": "https://data.sa.gov.au/data/dataset/c3d3d588-38cc-4410-a666-10e34ba29e9c",
+    "title": "Waste Management Bin Inspection Education Program"
   }
 ]
