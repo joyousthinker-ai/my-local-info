@@ -1613,5 +1613,17 @@
     "summary": "쓰레기통 검사를 통해 수집된 폐기물 관리 및 재활용 교육 프로그램 데이터",
     "link": "https://data.sa.gov.au/data/dataset/c3d3d588-38cc-4410-a666-10e34ba29e9c",
     "title": "Waste Management Bin Inspection Education Program"
+  },
+  {
+    "id": 136,
+    "name": "winery-residues",
+    "category": "생활/환경",
+    "startDate": "2017-06-30",
+    "endDate": "상시",
+    "location": "South Australia",
+    "target": "호주 와인 산업 종사자 및 관련 기업",
+    "summary": "2017년 전국 빈티지 보고서의 압착량을 바탕으로 호주 와인산지의 와이너리 폐기물 및 바이오에너지 잠재력을 나타낸 데이터셋",
+    "link": "https://data.sa.gov.au/data/dataset/7fa25f16-7bcd-42fb-a1c6-15923d6e3aea",
+    "title": "winery-residues"
   }
 ]
