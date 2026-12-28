@@ -1625,5 +1625,17 @@
     "summary": "2017년 전국 빈티지 보고서의 압착량을 바탕으로 호주 와인산지의 와이너리 폐기물 및 바이오에너지 잠재력을 나타낸 데이터셋",
     "link": "https://data.sa.gov.au/data/dataset/7fa25f16-7bcd-42fb-a1c6-15923d6e3aea",
     "title": "winery-residues"
+  },
+  {
+    "id": 137,
+    "name": "hundred-maps",
+    "category": "역사/문화",
+    "startDate": "1873-01-01",
+    "endDate": "1964-12-31",
+    "location": "State Library of South Australia",
+    "target": "일반 대중 및 연구자",
+    "summary": "남호주 토지 거래 규제와 행정을 위해 제작된 1,000장 이상의 역사적인 헌드레드 지도(지적도) 이미지 모음",
+    "link": "https://www.flickr.com/photos/state_library_south_australia/albums/72157659241506691",
+    "title": "hundred-maps"
   }
 ]
