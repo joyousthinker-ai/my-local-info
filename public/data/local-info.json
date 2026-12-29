@@ -1637,5 +1637,17 @@
     "summary": "남호주 토지 거래 규제와 행정을 위해 제작된 1,000장 이상의 역사적인 헌드레드 지도(지적도) 이미지 모음",
     "link": "https://www.flickr.com/photos/state_library_south_australia/albums/72157659241506691",
     "title": "hundred-maps"
+  },
+  {
+    "id": 138,
+    "name": "sasp-t002-cycling",
+    "category": "교통",
+    "startDate": "2011-01-01",
+    "endDate": "2013-12-31",
+    "location": "South Australia",
+    "target": "남호주 자전거 이용자",
+    "summary": "남호주 지역의 자전거 이용자 수에 대한 통계 데이터를 제공합니다.",
+    "link": "https://data.sa.gov.au/data/dataset/6d18294b-088b-4d2a-8f74-6d019e531d29/resource/7b3cb5f8-6d1d-486c-ad76-ab6a5dbc33de/download/2cycling2014pr.xlsx",
+    "title": "sasp-t002-cycling"
   }
 ]
