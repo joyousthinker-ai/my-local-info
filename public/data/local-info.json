@@ -1649,5 +1649,17 @@
     "summary": "남호주 지역의 자전거 이용자 수에 대한 통계 데이터를 제공합니다.",
     "link": "https://data.sa.gov.au/data/dataset/6d18294b-088b-4d2a-8f74-6d019e531d29/resource/7b3cb5f8-6d1d-486c-ad76-ab6a5dbc33de/download/2cycling2014pr.xlsx",
     "title": "sasp-t002-cycling"
+  },
+  {
+    "id": 139,
+    "name": "sa-health-emergency-department-4-hour-length-of-stay",
+    "category": "건강/의료",
+    "startDate": "2012-07-01",
+    "endDate": "2018-06-30",
+    "location": "Metropolitan Adelaide and major country towns",
+    "target": "사우스오스트레일리아 공립 병원 응급실 환자",
+    "summary": "사우스오스트레일리아 공립 및 주요 지역 병원의 응급실 방문 환자 중 체류 시간이 4시간 이하인 비율을 분기별로 제공합니다.",
+    "link": "https://data.sa.gov.au/data/dataset/6c3c9120-905d-4e39-846e-6964a203ab06",
+    "title": "sa-health-emergency-department-4-hour-length-of-stay"
   }
 ]
