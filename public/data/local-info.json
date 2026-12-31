@@ -1661,5 +1661,17 @@
     "summary": "사우스오스트레일리아 공립 및 주요 지역 병원의 응급실 방문 환자 중 체류 시간이 4시간 이하인 비율을 분기별로 제공합니다.",
     "link": "https://data.sa.gov.au/data/dataset/6c3c9120-905d-4e39-846e-6964a203ab06",
     "title": "sa-health-emergency-department-4-hour-length-of-stay"
+  },
+  {
+    "id": 140,
+    "name": "properties-land-use",
+    "category": "주거/부동산",
+    "startDate": "2016",
+    "endDate": "상시",
+    "location": "Adelaide & North Adelaide",
+    "target": "애들레이드 시민 및 부동산 관련 종사자",
+    "summary": "애들레이드와 노스 애들레이드 내 모든 부동산의 토지 이용 코드 정보를 제공합니다.",
+    "link": "https://data.sa.gov.au",
+    "title": "properties-land-use"
   }
 ]
