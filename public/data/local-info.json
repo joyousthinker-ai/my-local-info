@@ -1673,5 +1673,17 @@
     "summary": "애들레이드와 노스 애들레이드 내 모든 부동산의 토지 이용 코드 정보를 제공합니다.",
     "link": "https://data.sa.gov.au",
     "title": "properties-land-use"
+  },
+  {
+    "id": 141,
+    "name": "Fraud Detection",
+    "title": "Fraud Detection",
+    "category": "경제/취업",
+    "startDate": "2027-01-01",
+    "endDate": "상시",
+    "location": "Defence SA",
+    "target": "남호주 거주민 및 방문자",
+    "summary": "Fraud detected in Defence SA since 2012-13.",
+    "link": "https://data.sa.gov.au/"
   }
 ]
