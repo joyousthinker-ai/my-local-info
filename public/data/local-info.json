@@ -1685,5 +1685,17 @@
     "target": "남호주 거주민 및 방문자",
     "summary": "Fraud detected in Defence SA since 2012-13.",
     "link": "https://data.sa.gov.au/"
+  },
+  {
+    "id": 142,
+    "name": "SASP Target 67 -  Zero waste",
+    "title": "SASP Target 67 -  Zero waste",
+    "category": "생활/환경",
+    "startDate": "2027-01-02",
+    "endDate": "상시",
+    "location": "Department of the Premier and Cabinet",
+    "target": "남호주 거주민 및 방문자",
+    "summary": "Reduce waste to landfill by 35% by 2020.",
+    "link": "https://data.sa.gov.au/"
   }
 ]
